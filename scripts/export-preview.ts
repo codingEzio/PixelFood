@@ -1,5 +1,5 @@
 /** Optional local PNG export; macOS keeps its existing Ego renderer. */
-import { sha256 } from "../src/catalog.ts";
+import { offlineImageUrl, sha256 } from "../src/catalog.ts";
 import { pngDimensions } from "../src/preview_receipt.ts";
 import { selectedOutputs } from "../src/selected_catalog.ts";
 const renderer = Deno.args[0] ?? (Deno.build.os === "darwin" ? "ego" : "rsvg");
@@ -20,6 +20,10 @@ await Deno.mkdir(outputDir, { recursive: true });
 const width = Number(svg.match(/width="(\d+)"/)?.[1]);
 const height = Number(svg.match(/height="(\d+)"/)?.[1]);
 if (!width || !height) throw Error("Missing static preview dimensions");
+const images = [
+  ...svg.matchAll(/href="\.\.\/(assets\/webp\/[a-z0-9]+\.webp)"/g),
+];
+if (!images.length) throw Error("No food image references found");
 if (renderer === "rsvg") {
   const directory = await Deno.makeTempDir({
     dir: outputDir,
@@ -35,14 +39,9 @@ if (renderer === "rsvg") {
     // for the renderer only, without changing stored SVG or asset bytes.
     let renderSvg = svg;
     let decoded = 0;
-    for (
-      const match of svg.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)
-    ) {
-      const webp = Uint8Array.from(atob(match[1]), (c) => c.charCodeAt(0));
-      const input = `${directory}/input.webp`;
-      await Deno.writeFile(input, webp);
+    for (const [reference, path] of images) {
       const output = await new Deno.Command("dwebp", {
-        args: [input, "-quiet", "-o", "-"],
+        args: [`${root}/${path}`, "-quiet", "-o", "-"],
       }).output();
       if (!output.success) throw Error("WebP preview decode failed");
       pngDimensions(output.stdout);
@@ -50,10 +49,9 @@ if (renderer === "rsvg") {
       const decodedPath = `${directory}/decoded-${decoded}.png`;
       await Deno.writeFile(decodedPath, output.stdout);
       const decodedUrl = new URL(`file://${decodedPath}`).href;
-      renderSvg = renderSvg.replace(match[0], decodedUrl);
+      renderSvg = renderSvg.replace(reference, `href="${decodedUrl}"`);
       decoded++;
     }
-    if (!decoded) throw Error("No embedded food images found");
     const renderInput = `${directory}/overview.svg`;
     await Deno.writeTextFile(renderInput, renderSvg);
     const decoderVersion = await new Deno.Command("dwebp", {
@@ -104,7 +102,18 @@ if (renderer === "rsvg") {
   }
   Deno.exit(0);
 }
-const code = `
+const temporaryPreview = await Deno.makeTempFile({
+  dir: outputDir,
+  suffix: ".svg",
+});
+try {
+  let renderSvg = svg;
+  for (const [reference, path] of images) {
+    const data = await offlineImageUrl(await Deno.readFile(`${root}/${path}`));
+    renderSvg = renderSvg.replace(reference, `href="${data}"`);
+  }
+  await Deno.writeTextFile(temporaryPreview, renderSvg);
+  const code = `
 const fs = await import("node:fs/promises");
 const crypto = await import("node:crypto");
 const root = ${JSON.stringify(root)};
@@ -114,8 +123,8 @@ try {
   const page = task.page("p1");
   await page.cdp("Emulation.setDeviceMetricsOverride", {width:${width},height:${height},deviceScaleFactor:1,mobile:false});
   await page.goto(${
-  JSON.stringify(new URL("../previews/overview.svg", import.meta.url).href)
-});
+    JSON.stringify(new URL(`file://${temporaryPreview}`).href)
+  });
   await page.waitForFunction(() => document.readyState === "complete");
   await page.evaluate(async () => {
     await Promise.all([...document.querySelectorAll("image")].map(el => new Promise((resolve, reject) => {
@@ -133,17 +142,20 @@ try {
   console.log("Exported local static preview PNG and receipt");
 } finally { await task.finish({keep:[]}); }
 `;
-const child = new Deno.Command("ego-browser", {
-  args: ["nodejs"],
-  stdin: "piped",
-  stdout: "inherit",
-  stderr: "inherit",
-}).spawn();
-const writer = child.stdin.getWriter();
-await writer.write(new TextEncoder().encode(code));
-await writer.close();
-if (!(await child.status).success) {
-  throw Error(
-    "Preview export failed; the existing library assets remain available",
-  );
+  const child = new Deno.Command("ego-browser", {
+    args: ["nodejs"],
+    stdin: "piped",
+    stdout: "inherit",
+    stderr: "inherit",
+  }).spawn();
+  const writer = child.stdin.getWriter();
+  await writer.write(new TextEncoder().encode(code));
+  await writer.close();
+  if (!(await child.status).success) {
+    throw Error(
+      "Preview export failed; the existing library assets remain available",
+    );
+  }
+} finally {
+  await Deno.remove(temporaryPreview);
 }

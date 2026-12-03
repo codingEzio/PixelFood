@@ -24,6 +24,15 @@ ingredients or nutrition.
 
 ![Selected artwork](previews/overview.png)
 
+The contact-sheet template in `previews/overview.svg` references the WebPs in
+the checkout. Use the PNG above when copying or embedding a standalone image.
+The local HTML gallery remains self-contained.
+
+The reviewed baseline metadata is retained in `foods.json`, `provenance.json`,
+`selected.json` and `LICENSE-SCOPE.json`. Project-authored additions have their
+own records in `artwork/orchard.json`, pinned by `artwork/approval.json`.
+`catalog.json` contains the full public selection in its existing format.
+
 ## Optional local tools
 
 The included Deno tools operate on the selected 54 images, not the whole private

@@ -8,7 +8,7 @@ export function renderOverview(foods: (Food & { data: string })[]): string {
   const height = 180 + rows * 204;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="${height}" viewBox="0 0 1280 ${height}" role="img" aria-labelledby="title desc">
 <title id="title">X-PixelFood — ${foods.length} food illustrations</title>
-<desc id="desc">A static overview made from the original transparent WebP exports. AI-generated, rights vary by image.</desc>
+<desc id="desc">A static overview made from the original transparent WebP exports. Rights vary by image.</desc>
 <rect width="1280" height="${height}" fill="#f8f7f1"/>
 <g font-family="Arial, sans-serif" fill="#252a20">
 <text x="32" y="58" font-size="36" font-weight="700">X-PixelFood</text>
@@ -28,6 +28,6 @@ ${
   }
 <text x="32" y="${
     height - 20
-  }" font-size="13" fill="#646c58">Actual collection exports · AI-generated artwork · Rights vary by image</text>
+  }" font-size="13" fill="#646c58">Actual collection exports · Rights vary by image</text>
 </g></svg>\n`;
 }

@@ -1,3 +1,4 @@
+import { supplementalArtwork } from "../src/catalog.ts";
 import { selectedOutputs } from "../src/selected_catalog.ts";
 
 // Inspect an explicit local review payload. This is not permission to publish.
@@ -19,7 +20,14 @@ const hash = async (bytes: Uint8Array) =>
     ),
   )
     .map((n) => n.toString(16).padStart(2, "0")).join("");
-const files = [...policy.files].sort();
+const extra = await supplementalArtwork();
+const files = [
+  ...policy.files,
+  ...extra.flatMap(({ receipt, selected }) => [
+    receipt.file,
+    selected.png,
+  ]),
+].sort();
 if (!files.length || new Set(files).size !== files.length) {
   throw Error("Invalid file list");
 }
@@ -34,6 +42,8 @@ const readJson = async (path: string) => {
 if (
   ![
     "LICENSE-SCOPE.json",
+    "artwork/approval.json",
+    "artwork/orchard.json",
     "selected.json",
     "provenance.json",
     "foods.json",
@@ -71,6 +81,31 @@ if (
 ) {
   throw Error("Invalid reviewed artwork selection");
 }
+// Pin the already reviewed IDs and bytes; a new or replacement image needs a
+// deliberate scope review and pin update, not just matching mutable JSON.
+const reviewedImagePin =
+  "7af954730a557e2bda86669e4112c9bfe59cebda62dd009acf5c506d4bb764b6";
+const pinRows = reviewed.map((asset: { id: string; sha256: string }) => {
+  const entry = selected.find((a: { id: string }) => a.id === asset.id);
+  return [asset.id, asset.sha256, entry.pngSha256];
+}).sort((a: string[], b: string[]) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+if (
+  await hash(new TextEncoder().encode(JSON.stringify(pinRows))) !==
+    reviewedImagePin
+) {
+  throw Error("Artwork selection differs from the reviewed image pin");
+}
+for (const { review, receipt, selected: entry } of extra) {
+  reviewed.push(review);
+  originals.push(receipt);
+  selected.push(entry);
+}
+if (
+  new Set(reviewed.map((entry: { id: string }) => entry.id)).size !==
+    reviewed.length
+) {
+  throw Error("Supplemental artwork duplicates an approved ID");
+}
 const expectedImages = new Map<string, string>();
 for (const asset of reviewed) {
   const entry = selected.find((a: { id: string }) => a.id === asset.id);
@@ -91,20 +126,6 @@ for (const asset of reviewed) {
   expectedImages.set(asset.file, asset.sha256);
   expectedImages.set(entry.png, entry.pngSha256);
 }
-// Pin the already reviewed IDs and bytes; a new or replacement image needs a
-// deliberate scope review and pin update, not just matching mutable JSON.
-const reviewedImagePin =
-  "7af954730a557e2bda86669e4112c9bfe59cebda62dd009acf5c506d4bb764b6";
-const pinRows = reviewed.map((asset: { id: string; sha256: string }) => {
-  const entry = selected.find((a: { id: string }) => a.id === asset.id);
-  return [asset.id, asset.sha256, entry.pngSha256];
-}).sort((a: string[], b: string[]) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
-if (
-  await hash(new TextEncoder().encode(JSON.stringify(pinRows))) !==
-    reviewedImagePin
-) {
-  throw Error("Artwork selection differs from the reviewed image pin");
-}
 const listedImages = files.filter((path) => path.startsWith("assets/"));
 if (
   listedImages.length !== expectedImages.size ||
@@ -118,19 +139,18 @@ if (
 }
 // The approved metadata and source receipts are pinned independently of the
 // mutable package receipt. Expanding or editing them requires a new review.
+const approval = await readJson("artwork/approval.json");
 const approved = {
   "foods.json":
     "d8b4ccca70771bdf47723fa8e5e44d91d041aa1ebd24d93ae075eea14cebe954",
   "provenance.json":
     "f93848b93e9cd9167d8c7a2c255dcc71a547b0b27414f1c4e45971321a8ed3ad",
   "LICENSE-SCOPE.json":
-    "c6a96a4b6a60b7d80fc244d9018cfc128e4fffa988643b7e7ec182c83ea91a65",
+    "9fad7cd6b12343a92d1e13a98a6402b0ba23cb26a65921b16572e85001fa9ef6",
   "selected.json":
     "46569dd583bbd28d207c555140ac724e74a0d93452312dd9de7b5cb9992dc849",
-  "previews/overview.png":
-    "4d095931d9fc7e246dc3bdf5d33643b3e5afd14f7b089f681051cd0b08f5bff3",
-  "previews/receipt.json":
-    "f5d813876ad2042fde70893db3991595942756cf81ff561e232ae4b1ec552396",
+  "previews/overview.png": approval.previewPngSha256,
+  "previews/receipt.json": approval.previewReceiptSha256,
 };
 for (const [path, digest] of Object.entries(approved)) {
   if (await hash(await Deno.readFile(path)) !== digest) {

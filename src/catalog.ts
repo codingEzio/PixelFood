@@ -18,6 +18,7 @@ export interface Receipt {
   creation: string;
   license: string;
   processing: string;
+  privateBaseline?: boolean;
 }
 export async function sha256(bytes: Uint8Array): Promise<string> {
   return Array.from(
@@ -27,12 +28,76 @@ export async function sha256(bytes: Uint8Array): Promise<string> {
     (v) => v.toString(16).padStart(2, "0"),
   ).join("");
 }
+
+/** Convert a verified asset for a generated offline preview outside Git. */
+export function offlineImageUrl(
+  bytes: Uint8Array<ArrayBuffer>,
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(new Blob([bytes], { type: "image/webp" }));
+  });
+}
+export interface ArtworkSelection {
+  id: string;
+  importLicense: string;
+  png: string;
+  pngSha256: string;
+}
+
+export interface ArtworkReview {
+  id: string;
+  file: string;
+  sha256: string;
+  selection: string;
+  license: string;
+  visualReview: string;
+  reason: string;
+  metadataReview: string;
+}
+
+export interface SupplementalArtwork {
+  food: Food;
+  receipt: Receipt;
+  selected: ArtworkSelection;
+  review: ArtworkReview;
+}
+
+export async function supplementalArtwork(): Promise<SupplementalArtwork[]> {
+  const approval = JSON.parse(await Deno.readTextFile("artwork/approval.json"));
+  const input = await Deno.readFile("artwork/orchard.json");
+  if (await sha256(input) !== approval.orchardSha256) {
+    throw Error("Supplemental artwork differs from approved bytes");
+  }
+  const pack = JSON.parse(new TextDecoder().decode(input));
+  if (pack.schemaVersion !== 1 || !Array.isArray(pack.assets)) {
+    throw Error("Invalid supplemental artwork format");
+  }
+  for (const { food, receipt, selected, review } of pack.assets) {
+    if (
+      typeof food?.id !== "string" || !/^[a-z][a-z0-9]*$/.test(food.id) ||
+      receipt?.id !== food.id || selected?.id !== food.id ||
+      review?.id !== food.id || receipt.privateBaseline !== false ||
+      receipt.file !== `assets/webp/${food.id}.webp` ||
+      selected.png !== `assets/png/${food.id}.png` ||
+      review.file !== receipt.file || review.sha256 !== receipt.sha256
+    ) throw Error("Invalid supplemental artwork record");
+  }
+  return pack.assets;
+}
+
 export async function outputs(
   includeGallery = false,
 ) {
   const foods: Food[] = JSON.parse(await Deno.readTextFile("foods.json"));
   const receipts: Receipt[] =
     JSON.parse(await Deno.readTextFile("provenance.json")).assets;
+  for (const entry of await supplementalArtwork()) {
+    foods.push(entry.food);
+    receipts.push(entry.receipt);
+  }
   const ids = new Set(foods.map((f) => f.id));
   if (
     !foods.length || ids.size !== foods.length ||
@@ -53,7 +118,7 @@ export async function outputs(
   for (const food of foods) {
     if (
       !/^[a-z][a-z0-9]*$/.test(food.id) ||
-      !["meals", "grains", "vegetables", "protein", "snacks"].includes(
+      !["meals", "grains", "vegetables", "protein", "snacks", "fruit"].includes(
         food.category,
       ) ||
       locales.some((l) => !food.names[l]?.trim())
@@ -104,10 +169,9 @@ export async function outputs(
     }
     const row = { ...food, ...receipt };
     catalog.push(row);
-    // Keep the gallery offline and independent of file:// fetch restrictions.
-    let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    embedded.push({ ...row, data: `data:image/webp;base64,${btoa(binary)}` });
+    if (includeGallery) {
+      embedded.push({ ...row, data: await offlineImageUrl(bytes) });
+    }
   }
   let html = "";
   if (includeGallery) {
@@ -128,7 +192,10 @@ export async function outputs(
       null,
       2,
     ) + "\n",
-    overview: renderOverview(embedded),
+    overview: renderOverview(catalog.map((food) => ({
+      ...food,
+      data: `../${food.file}`,
+    }))),
     html,
   };
 }

@@ -16,12 +16,13 @@ const words = {
     vegetables: "Vegetables",
     protein: "Meat & eggs",
     snacks: "Snacks",
+    fruit: "Fruit",
     download: "Download WebP",
     credits: "Download credits",
     empty: "No matching food",
     count: (n) => `${n} ${n === 1 ? "food image" : "food images"}`,
     license: "AI-generated · Rights review pending",
-    selectedLicense: "AI-generated · CC BY 4.0 within owned rights",
+    selectedLicense: "CC BY 4.0 within owned rights",
     thanks: "Culinary Assets · appreciation",
     thanksDetail:
       "A reference we admire. No assets or code from Culinary Assets are used here.",
@@ -40,12 +41,13 @@ const words = {
     vegetables: "蔬菜",
     protein: "肉類與蛋",
     snacks: "點心",
+    fruit: "水果",
     download: "下載 WebP",
     credits: "下載署名",
     empty: "找不到符合的食物",
     count: (n) => `${n} 張食物素材`,
     license: "AI 生成 · 權利待審查",
-    selectedLicense: "AI 生成 · 權利範圍內採 CC BY 4.0",
+    selectedLicense: "權利範圍內採 CC BY 4.0",
     thanks: "Culinary Assets · 致謝",
     thanksDetail: "欣賞與學習的參考；未使用 Culinary Assets 的素材或程式碼。",
   },
@@ -63,12 +65,13 @@ const words = {
     vegetables: "蔬菜",
     protein: "肉类与蛋",
     snacks: "点心",
+    fruit: "水果",
     download: "下载 WebP",
     credits: "下载署名",
     empty: "找不到匹配的食物",
     count: (n) => `${n} 张食物素材`,
     license: "AI 生成 · 权利待审查",
-    selectedLicense: "AI 生成 · 权利范围内采用 CC BY 4.0",
+    selectedLicense: "权利范围内采用 CC BY 4.0",
     thanks: "Culinary Assets · 致谢",
     thanksDetail: "欣赏与学习的参考；未使用 Culinary Assets 的素材或代码。",
   },
@@ -198,7 +201,17 @@ function translate() {
   $("category").setAttribute("aria-label", w.category);
   const oldCategory = $("category").value;
   $("category").replaceChildren();
-  for (const id of ["", "meals", "grains", "vegetables", "protein", "snacks"]) {
+  for (
+    const id of [
+      "",
+      "meals",
+      "grains",
+      "vegetables",
+      "protein",
+      "snacks",
+      "fruit",
+    ]
+  ) {
     const option = document.createElement("option");
     option.value = id;
     option.textContent = w[id || "all"];

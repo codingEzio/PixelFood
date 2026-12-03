@@ -1,3 +1,4 @@
+import { supplementalArtwork } from "../src/catalog.ts";
 import { selectedOutputs } from "../src/selected_catalog.ts";
 import { pngDimensions } from "../src/preview_receipt.ts";
 import { previewHandler } from "../src/preview_server.ts";
@@ -47,7 +48,25 @@ Deno.test("gallery returns only its embedded page and selected artwork", async (
   );
   const result = await selectedOutputs(true);
   const gallery = result.html.match(/const foods = (.+);/);
-  assert(gallery && JSON.parse(gallery[1]).length === 54, "selected gallery");
+  const catalog = JSON.parse(result.catalog);
+  assert(
+    gallery && JSON.parse(gallery[1]).length === catalog.assets.length,
+    "selected gallery",
+  );
+  const galleryItems = JSON.parse(gallery[1]);
+  for (const asset of catalog.assets) {
+    const href = `../${asset.file}`;
+    assert(result.overview.includes(`href="${href}"`), "missing SVG asset");
+    const data = galleryItems.find((item: { id: string }) =>
+      item.id === asset.id
+    ).data;
+    const bytes = Uint8Array.from(atob(data.split(",")[1]), (value) =>
+      value.charCodeAt(0));
+    assert(
+      await sha256(bytes) === asset.sha256,
+      "offline gallery bytes changed",
+    );
+  }
 });
 
 Deno.test("PNG preview accepts the selected image and rejects malformed data", async () => {
@@ -76,9 +95,12 @@ Deno.test("export rejects added or substituted artwork and respects release bloc
   try {
     await Deno.mkdir(`${fixture}/scripts`);
     await Deno.mkdir(`${fixture}/src`);
+    await Deno.mkdir(`${fixture}/artwork`);
     for (
       const p of [
         "public-files.json",
+        "artwork/approval.json",
+        "artwork/orchard.json",
         "LICENSE-SCOPE.json",
         "selected.json",
         "provenance.json",
@@ -187,7 +209,13 @@ Deno.test("selected package export is repeatable and reads back every file", asy
   });
   try {
     const policy = JSON.parse(await Deno.readTextFile("public-files.json"));
-    const all = [...policy.files, "candidate-receipt.json"] as string[];
+    const packageFiles = [
+      ...policy.files,
+      ...(await supplementalArtwork()).flatMap(
+        ({ receipt, selected }) => [receipt.file, selected.png],
+      ),
+    ] as string[];
+    const all = [...packageFiles, "candidate-receipt.json"];
     assert(
       policy.files.includes("tests/portability_test.ts"),
       "test missing from exported policy",
@@ -230,7 +258,7 @@ Deno.test("selected package export is repeatable and reads back every file", asy
     const receipt = JSON.parse(
       await Deno.readTextFile(`${output}/candidate-receipt.json`),
     );
-    assert(receipt.files.length === policy.files.length, "export file count");
+    assert(receipt.files.length === packageFiles.length, "export file count");
     for (const row of receipt.files) {
       const data = await Deno.readFile(`${output}/${row.path}`);
       assert(
@@ -258,7 +286,7 @@ Deno.test("selected package export is repeatable and reads back every file", asy
     }
     await Deno.writeTextFile(foodsPath, JSON.stringify(expanded));
     const records = [];
-    for (const path of [...policy.files].sort() as string[]) {
+    for (const path of [...packageFiles].sort()) {
       const bytes = await Deno.readFile(`${fixture}/${path}`);
       const stat = await Deno.stat(`${fixture}/${path}`);
       records.push({

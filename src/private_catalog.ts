@@ -1,3 +1,8 @@
+import {
+  offlineImageUrl,
+  type Receipt as PublicReceipt,
+  supplementalArtwork,
+} from "./catalog.ts";
 import { renderOverview } from "./overview.ts";
 export const locales = ["en", "zh-TW", "zh-CN"] as const;
 export interface Food {
@@ -56,12 +61,17 @@ export async function privateOutputs(
   }
   // A private full catalog may add items, but must not silently replace public ones.
   const publicFoods: Food[] = JSON.parse(await Deno.readTextFile("foods.json"));
-  const publicReceipts: Receipt[] =
+  const publicReceipts: PublicReceipt[] =
     JSON.parse(await Deno.readTextFile("provenance.json")).assets;
+  for (const { food, receipt } of await supplementalArtwork()) {
+    publicFoods.push(food);
+    publicReceipts.push(receipt);
+  }
   for (const publicFood of publicFoods) {
     const food = foods.find((row) => row.id === publicFood.id);
     const receipt = receipts.find((row) => row.id === publicFood.id);
     const expected = publicReceipts.find((row) => row.id === publicFood.id);
+    if (!food && expected?.privateBaseline === false) continue;
     if (
       JSON.stringify(food) !== JSON.stringify(publicFood) || !receipt ||
       !expected || receipt.sha256 !== expected.sha256
@@ -76,7 +86,7 @@ export async function privateOutputs(
   for (const food of foods) {
     if (
       !/^[a-z][a-z0-9]*$/.test(food.id) ||
-      !["meals", "grains", "vegetables", "protein", "snacks"].includes(
+      !["meals", "grains", "vegetables", "protein", "snacks", "fruit"].includes(
         food.category,
       ) ||
       locales.some((l) => !food.names[l]?.trim())
@@ -142,10 +152,7 @@ export async function privateOutputs(
       distribution,
     };
     catalog.push(row);
-    // Keep the gallery offline and independent of file:// fetch restrictions.
-    let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    embedded.push({ ...row, data: `data:image/webp;base64,${btoa(binary)}` });
+    embedded.push({ ...row, data: await offlineImageUrl(bytes) });
   }
   let html = "";
   if (includeGallery) {

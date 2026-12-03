@@ -10,6 +10,7 @@
       "deno.json",
       "scripts/build.ts",
       "scripts/export-preview.ts",
+      "scripts/generate-orchard.py",
       "scripts/preview.ts",
       "scripts/private-maintenance.ts",
       "scripts/private-serve.ts",

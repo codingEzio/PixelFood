@@ -1,4 +1,4 @@
-import { outputs, sha256 } from "./catalog.ts";
+import { outputs, sha256, supplementalArtwork } from "./catalog.ts";
 
 /** Rebuild the reviewed selection without dropping its PNG or rights records. */
 export async function selectedOutputs(
@@ -23,11 +23,16 @@ export async function selectedOutputs(
   }
   const scopeRows = scope.artwork.assets;
   const rows = selected.assets;
+  const additions = await supplementalArtwork();
+  for (const { selected, review } of additions) {
+    rows.push(selected);
+    scopeRows.push(review);
+  }
   if (
     selected.schemaVersion !== 1 || !Array.isArray(rows) ||
     !Array.isArray(scopeRows) || rows.length !== catalog.assets.length ||
     scopeRows.length !== rows.length ||
-    scope.artwork.selectedCount !== rows.length ||
+    scope.artwork.selectedCount + additions.length !== rows.length ||
     scope.artwork.selectedLicense !== "CC-BY-4.0" ||
     new Set(rows.map((row: { id: string }) => row.id)).size !== rows.length ||
     new Set(scopeRows.map((row: { id: string }) => row.id)).size !== rows.length
@@ -64,12 +69,12 @@ export async function selectedOutputs(
       pngSha256: entry.pngSha256,
     });
   }
-  const selectedLabel =
-    "Selected artwork · AI-generated · CC BY 4.0 to the extent of owned rights";
+  const selectedLabel = additions.length
+    ? "Selected artwork · CC BY 4.0 to the extent of owned rights"
+    : "Selected artwork · AI-generated · CC BY 4.0 to the extent of owned rights";
   const oldDescription =
-    "A static overview made from the original transparent WebP exports. AI-generated, rights vary by image.";
-  const oldFooter =
-    "Actual collection exports · AI-generated artwork · Rights vary by image";
+    "A static overview made from the original transparent WebP exports. Rights vary by image.";
+  const oldFooter = "Actual collection exports · Rights vary by image";
   if (
     !generated.overview.includes(oldDescription) ||
     !generated.overview.includes(oldFooter)
