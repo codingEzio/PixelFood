@@ -19,6 +19,8 @@ WebP／PNG 均保留透明背景；PNG
 
 ![入选素材](previews/overview.png)
 
+公开精选图库的 **下载署名** 功能会保存所选 WebP 的来源、SHA-256、署名与许可。
+
 ## 可选本地工具
 
 随附的 Deno 工具只处理已选的 54 张图，不代表完整私人图库。运行 `deno task build`

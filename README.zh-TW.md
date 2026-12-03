@@ -19,6 +19,8 @@ assets/png/<id>.png；這是平面插圖，非可編輯 3D 模型。
 
 ![入選素材](previews/overview.png)
 
+公開精選圖庫的 **下載署名** 功能會儲存所選 WebP 的來源、SHA-256、署名及授權。
+
 ## 可選本機工具
 
 隨附的 Deno 工具只處理入選的 54 張圖，不代表完整私人圖庫。執行 `deno task build`

@@ -91,6 +91,9 @@ export async function selectedOutputs(
       oldFooter,
       selectedLabel,
     ),
-    html: generated.html,
+    html: generated.html.replace(
+      '<html lang="en">',
+      '<html lang="en" data-selected-artwork>',
+    ),
   };
 }

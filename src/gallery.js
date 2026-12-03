@@ -17,9 +17,11 @@ const words = {
     protein: "Meat & eggs",
     snacks: "Snacks",
     download: "Download WebP",
+    credits: "Download credits",
     empty: "No matching food",
     count: (n) => `${n} ${n === 1 ? "food image" : "food images"}`,
     license: "AI-generated · Rights review pending",
+    selectedLicense: "AI-generated · CC BY 4.0 within owned rights",
     thanks: "Culinary Assets · appreciation",
     thanksDetail:
       "A reference we admire. No assets or code from Culinary Assets are used here.",
@@ -39,9 +41,11 @@ const words = {
     protein: "肉類與蛋",
     snacks: "點心",
     download: "下載 WebP",
+    credits: "下載署名",
     empty: "找不到符合的食物",
     count: (n) => `${n} 張食物素材`,
     license: "AI 生成 · 權利待審查",
+    selectedLicense: "AI 生成 · 權利範圍內採 CC BY 4.0",
     thanks: "Culinary Assets · 致謝",
     thanksDetail: "欣賞與學習的參考；未使用 Culinary Assets 的素材或程式碼。",
   },
@@ -60,9 +64,11 @@ const words = {
     protein: "肉类与蛋",
     snacks: "点心",
     download: "下载 WebP",
+    credits: "下载署名",
     empty: "找不到匹配的食物",
     count: (n) => `${n} 张食物素材`,
     license: "AI 生成 · 权利待审查",
+    selectedLicense: "AI 生成 · 权利范围内采用 CC BY 4.0",
     thanks: "Culinary Assets · 致谢",
     thanksDetail: "欣赏与学习的参考；未使用 Culinary Assets 的素材或代码。",
   },
@@ -85,6 +91,9 @@ let theme = stored("theme", "system");
 if (!["system", "light", "dark"].includes(theme)) theme = "system";
 let selected = foods[0].id;
 let visible = foods;
+const publicArtwork = document.documentElement.hasAttribute(
+  "data-selected-artwork",
+);
 function preview() {
   const food = foods.find((f) => f.id === selected);
   $("preview").src = food.data;
@@ -95,6 +104,23 @@ function preview() {
   } KiB`;
   $("download").href = food.data;
   $("download").download = `${food.id}.webp`;
+  if (publicArtwork) {
+    const credits = [
+      `${food.names[locale]} (${food.id}.webp)`,
+      "Credit: X-PixelFood · codingEzio",
+      `Source: https://github.com/codingEzio/PixelFood/blob/main/${food.file}`,
+      `SHA-256: ${food.sha256}`,
+      `Creation: ${food.creation}`,
+      "CC BY 4.0 to the extent of rights the owner can license.",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "Delivery WebP from X-PixelFood. Indicate any further changes.",
+      "",
+    ].join("\n");
+    $("credits").href = `data:text/plain;charset=utf-8,${
+      encodeURIComponent(credits)
+    }`;
+    $("credits").download = `${food.id}-credits.txt`;
+  }
   for (const button of $("board").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.id === selected));
   }
@@ -180,7 +206,9 @@ function translate() {
   }
   $("category").value = oldCategory;
   $("download").textContent = w.download;
-  $("license").textContent = w.license;
+  $("credits").textContent = w.credits;
+  $("credits").hidden = !publicArtwork;
+  $("license").textContent = publicArtwork ? w.selectedLicense : w.license;
   $("thanks").textContent = w.thanks;
   $("thanks").title = w.thanksDetail;
   render();

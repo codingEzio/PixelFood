@@ -31,6 +31,9 @@ library. Run `deno task build` and `deno task verify` to rebuild and check this
 selection. `deno task preview` writes `Local/gallery.html`; `deno task demo`
 serves it on loopback at `127.0.0.1:18220`.
 
+In the selected gallery, **Download credits** saves a text file with the
+selected WebP’s source, SHA-256, attribution, and license.
+
 For a local PNG preview, run `deno task preview:png rsvg` with `rsvg-convert`
 and `dwebp` installed. It writes to `Local/preview-export/` and does not replace
 the reviewed package preview; updating that package needs a separate review and

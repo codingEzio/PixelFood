@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "selected-artwork-and-tools-local-candidate",
-  "seal": "261ca68ea5f3d759fa5a5a55739e433c5a5ee1d4c433d5b4ec5cbe80bde4a69d",
+  "seal": "4581488a08b6b31a6133e363e9bf9256413e8af744c49cc275b37610473fdbd9",
   "files": [
     {
       "path": ".gitignore",
@@ -53,20 +53,20 @@
     },
     {
       "path": "README.md",
-      "sha256": "59e109caa0f074e1bb4b5ff33bcb27975353ba1db00d458ef942b174877900db",
-      "bytes": 5017,
+      "sha256": "c0b8a7f27057e24a0c13b43ef2465c6308e760d9714579e20437c5516a69ebcf",
+      "bytes": 5152,
       "executable": false
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "ccf14cfdd929631a1f0feb0d8c657a01f1a1fe42784ab528582c1d7724a312ab",
-      "bytes": 4093,
+      "sha256": "41cdde6b219c8811be9d956f7efd0a0db026db4a1aa7247545cd11b810229598",
+      "bytes": 4201,
       "executable": false
     },
     {
       "path": "README.zh-TW.md",
-      "sha256": "974df2d74f89a2fc6d77feebdf85f363ecf54db1b3116499b9870911548bf465",
-      "bytes": 4087,
+      "sha256": "390b44bcf7258bc5c52f85cc9dd0fb69f140ccd8bb5c638336330dd21b1fb582",
+      "bytes": 4195,
       "executable": false
     },
     {
@@ -839,14 +839,14 @@
     },
     {
       "path": "src/gallery.html",
-      "sha256": "8466ae10434eec6ddfca90fef8631ff41a875454d10172f1014ea7a77c925a95",
-      "bytes": 6470,
+      "sha256": "f0d89405f80aef42ea4851d8c164b72fb1cc7fec46dbed078e3920251a0ba718",
+      "bytes": 6528,
       "executable": false
     },
     {
       "path": "src/gallery.js",
-      "sha256": "24d5c28ec41dfa57116b76ef3d4ec56d8c6848462f8648e633c7cdd1d15eb9ba",
-      "bytes": 6331,
+      "sha256": "e2c1bc541cdd08f0ba497af3dc1e50c69896684c0edd879543bcfb0bac89f197",
+      "bytes": 7497,
       "executable": false
     },
     {
@@ -875,8 +875,8 @@
     },
     {
       "path": "src/selected_catalog.ts",
-      "sha256": "5acb13a37b6716eaeb371163422b8c28f37dbe998d55ec37d186a11dab1808e6",
-      "bytes": 3601,
+      "sha256": "7b307284ccf22b220e29a48e12c822aea31ae34aa2f7f74d81a0f051a0e01f99",
+      "bytes": 3690,
       "executable": false
     },
     {
