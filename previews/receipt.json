@@ -1,9 +1,9 @@
 {
   "renderer": "rsvg-convert version 2.63.4 local SVG rasterization",
   "decoder": "libwebp dwebp 1.6.0",
-  "decodedImages": 54,
-  "svgSha256": "62b3a69ebd221c55bbe56025bdaed336e2c8347433e8a961f47d472890ec8c4a",
-  "pngSha256": "4d095931d9fc7e246dc3bdf5d33643b3e5afd14f7b089f681051cd0b08f5bff3",
+  "decodedImages": 57,
+  "svgSha256": "0a6eea7388dfa23897106ecf15813ae16c822839f948cec1f5f34c13099b2823",
+  "pngSha256": "9a0fad23483e4d9fc15979ab72335d6839676003c2c7eede9a17b35ffe023ff1",
   "width": 1280,
-  "height": 2016
+  "height": 2220
 }

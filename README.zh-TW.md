@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-54 件入選 WebP + PNG 素材。catalog.json 提供穩定
+57 件入選 WebP + PNG 素材。catalog.json 提供穩定
 ID、來源／輸出雜湊與三語名稱。可使用 assets/webp/<id>.webp 或無損解碼的
 assets/png/<id>.png；這是平面插圖，非可編輯 3D 模型。
 
@@ -23,7 +23,7 @@ assets/png/<id>.png；這是平面插圖，非可編輯 3D 模型。
 
 ## 可選本機工具
 
-隨附的 Deno 工具只處理入選的 54 張圖，不代表完整私人圖庫。執行 `deno task build`
+隨附的 Deno 工具只處理入選的 57 張圖，不代表完整私人圖庫。執行 `deno task build`
 與 `deno task verify` 重建並驗證選集；`deno task preview` 寫入
 `Local/gallery.html`，`deno task demo` 在回環位址 `127.0.0.1:18220` 提供頁面。
 

@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-54 selected WebP + PNG assets. Open catalog.json for stable IDs, source/export
+57 selected WebP + PNG assets. Open catalog.json for stable IDs, source/export
 hashes and three-language labels. Use assets/webp/<id>.webp or losslessly
 decoded assets/png/<id>.png; these are flat illustrations, not editable 3D
 models.
@@ -26,7 +26,7 @@ ingredients or nutrition.
 
 The contact-sheet template in `previews/overview.svg` references the WebPs in
 the checkout. Use the PNG above when copying or embedding a standalone image.
-The local HTML gallery remains self-contained.
+The local HTML gallery works offline as one file.
 
 The reviewed baseline metadata is retained in `foods.json`, `provenance.json`,
 `selected.json` and `LICENSE-SCOPE.json`. Project-authored additions have their
@@ -35,7 +35,7 @@ own records in `artwork/orchard.json`, pinned by `artwork/approval.json`.
 
 ## Optional local tools
 
-The included Deno tools operate on the selected 54 images, not the whole private
+The included Deno tools operate on the selected 57 images, not the whole private
 library. Run `deno task build` and `deno task verify` to rebuild and check this
 selection. `deno task preview` writes `Local/gallery.html`; `deno task demo`
 serves it on loopback at `127.0.0.1:18220`.
@@ -57,8 +57,8 @@ Run `deno task test` for local regression checks.
 Credit X-PixelFood and the supplied source/provenance; link to
 https://creativecommons.org/licenses/by/4.0/ and state changes. CC BY 4.0
 applies only to owned rights. Trademarks and other third-party rights are not
-granted. AI-generated, owner-commissioned illustrations; this fact does not
-establish copyright or rights in third-party elements.
+granted. The original fruit art is editable in `scripts/generate-orchard.py`.
+Other illustrations retain their AI-generation disclosure in the provenance.
 
 Document mark: codingEzio,
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
@@ -77,9 +77,10 @@ review, not a guarantee of copyright or legal clearance.
 
 Keep a full private data directory outside this repository. It contains
 `foods.json`, `provenance.json`, `LICENSE-SCOPE.json`, and `assets/webp/`; the
-first 54 public records and image hashes must match this repository. Keep
-original images and sensitive source evidence separately. The full `foods.json`
-is also suitable for consumers that require all IDs.
+historical 54 public records and image hashes must match this repository. The
+three new public fruit illustrations can also be included. Keep original images
+and sensitive source evidence separately. The full `foods.json` is also suitable
+for consumers that require all IDs.
 
 Run `deno task private:demo /absolute/path/to/private-data` and open
 `http://127.0.0.1:18221/`. An optional second argument sets the port. This

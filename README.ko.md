@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-선택한WebP + PNG자산54개와 안정된 ID、원본／출력 해시를 가진 카탈로그입니다.
+선택한WebP + PNG자산57개와 안정된 ID、원본／출력 해시를 가진 카탈로그입니다.
 
 ## 사용
 
@@ -19,7 +19,7 @@ WebP／PNG는 투명 배경을 유지하고 PNG는 무손실 해제한 배포 �
 
 ## 선택적 로컬 도구
 
-포함된 Deno 도구는 선택된 이미지 54개만 처리하며 전체 개인 라이브러리를 뜻하지
+포함된 Deno 도구는 선택된 이미지 57개만 처리하며 전체 개인 라이브러리를 뜻하지
 않습니다. `deno task build`와 `deno task verify`로 선택 항목을 재생성하고
 검증합니다. `deno task preview`는 `Local/gallery.html`을 만들고
 `deno task demo`는 루프백 `127.0.0.1:18220`에서 제공합니다.

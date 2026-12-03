@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-54点の選定済みWebP +
+57点の選定済みWebP +
 PNG素材です。安定したIDと由来／出力ハッシュを持つカタログを添付します。
 
 ## 使う
@@ -20,7 +20,7 @@ WebP／PNG は透過で、PNG
 
 ## 任意のローカルツール
 
-付属の Deno ツールは選定済みの 54
+付属の Deno ツールは選定済みの 57
 画像だけを扱い、私有ライブラリー全体を表しません。`deno task build` と
 `deno task verify` で選定物を再構築・検証できます。`deno task preview` は
 `Local/gallery.html` に出力し、`deno task demo` はループバック `127.0.0.1:18220`

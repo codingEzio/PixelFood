@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "selected-artwork-and-tools-local-candidate",
-  "seal": "9e80a5949dbe4c165725b71f1fc531f125447f86661850ab1bcf1dd8ba610b3f",
+  "seal": "5f00e4b00f952510b3b1914ae8bd4debb2d363b6003a175cfd8a509d5a385f33",
   "files": [
     {
       "path": ".gitignore",
@@ -23,7 +23,7 @@
     },
     {
       "path": "LICENSE-ARTWORK.md",
-      "sha256": "3442f753c7d22814bd0e62ca90d79b5f35503513ead5aa55ede29507964e9a86",
+      "sha256": "6d30dfc3a0aee9ec0f9c35fee77ecaf878f29c6af701a2e4409aa90bcee23944",
       "bytes": 1801,
       "executable": false
     },
@@ -35,50 +35,50 @@
     },
     {
       "path": "README.es.md",
-      "sha256": "376e0bca8655bde96fcef8ffcc710b30874825fbd2a20a6b9c6359a27029f0ff",
+      "sha256": "387be26f6beb70e273c98003e09b00b8a53691f4d15060e9db0fe23b0133aded",
       "bytes": 3832,
       "executable": false
     },
     {
       "path": "README.ja.md",
-      "sha256": "3e10fa2d02e6be5a0302489eaee13d754e84f438febc14689f2489942a6df66c",
+      "sha256": "fdbeb6c603d9bde4cf8519ef35c68e8039ba4acdd85b45af9535c1050510edaa",
       "bytes": 4297,
       "executable": false
     },
     {
       "path": "README.ko.md",
-      "sha256": "cc9d54ec724cbb361179b088835109cfb37c3d9b62d00563735e6d3ef530272e",
+      "sha256": "bf0a3c62b093abdb4264c057f1835e4b69be156e6f76d0319e07b84469698475",
       "bytes": 4183,
       "executable": false
     },
     {
       "path": "README.md",
-      "sha256": "2bfa8e8106fc31b302a45982a6281ff4dfb42eb68632490d609b6cb2c147c419",
-      "bytes": 5664,
+      "sha256": "1b90fd6154b9e4652fa52779d6d58ad961e041e19ca8f5dec30471793897f659",
+      "bytes": 5759,
       "executable": false
     },
     {
       "path": "README.zh-CN.md",
-      "sha256": "41cdde6b219c8811be9d956f7efd0a0db026db4a1aa7247545cd11b810229598",
+      "sha256": "7e5a0de23584dc6664289947d60ceba891c72dd293d5fff663d23d8bde309ac2",
       "bytes": 4201,
       "executable": false
     },
     {
       "path": "README.zh-TW.md",
-      "sha256": "390b44bcf7258bc5c52f85cc9dd0fb69f140ccd8bb5c638336330dd21b1fb582",
+      "sha256": "a99406a2ce8688e609e4e6d72c1813750055a98c707736dcff64e81a23b72eca",
       "bytes": 4195,
       "executable": false
     },
     {
       "path": "artwork/approval.json",
-      "sha256": "36e821a6d5c7de1c45d6716aec8fd4d3a033e8e8710ec006f5053a90f19ea271",
+      "sha256": "234848650a36338c0a6ef53ad925771c3b4969effedd2bf7a5561f1df58ad686",
       "bytes": 274,
       "executable": false
     },
     {
       "path": "artwork/orchard.json",
-      "sha256": "952108eae58038ed37f743f76c393fe2aecfab2d9d39ebbf899e8a08a9e4ee56",
-      "bytes": 35,
+      "sha256": "234985476c87864a502df1d03a6e7efefb70b8e92e2638b4281431ec9d186237",
+      "bytes": 4912,
       "executable": false
     },
     {
@@ -304,9 +304,21 @@
       "executable": false
     },
     {
+      "path": "assets/png/pear.png",
+      "sha256": "61b67eb047a4f1bff20780b5a7ccc2e0532042132b430d59dc1b0923a61adab3",
+      "bytes": 10866,
+      "executable": false
+    },
+    {
       "path": "assets/png/pickledpepperrings.png",
       "sha256": "4b0b3d875a3a2b7127a74079f42e030c1c1f23c251d2c50247adf5e493f8b563",
       "bytes": 268689,
+      "executable": false
+    },
+    {
+      "path": "assets/png/plum.png",
+      "sha256": "c71d1c50129f7a773673ec62b0be99cf3553af815ba26555d6819f024d11db25",
+      "bytes": 13654,
       "executable": false
     },
     {
@@ -373,6 +385,12 @@
       "path": "assets/png/sourplumdrink.png",
       "sha256": "62329cf1f289408d2bf805561b4e0a2c983cec019e078471919a597caa3de446",
       "bytes": 375527,
+      "executable": false
+    },
+    {
+      "path": "assets/png/strawberry.png",
+      "sha256": "a7bd9f3f409b249ee2c6c5f083ed3afe0038ceebcbd9c48589eaa00e5e691572",
+      "bytes": 12825,
       "executable": false
     },
     {
@@ -628,9 +646,21 @@
       "executable": false
     },
     {
+      "path": "assets/webp/pear.webp",
+      "sha256": "178a0aecf8afa11aa383cd33ec70b9ca82629e7ff16536e2b4941825dad036e3",
+      "bytes": 11802,
+      "executable": false
+    },
+    {
       "path": "assets/webp/pickledpepperrings.webp",
       "sha256": "d2d5234198e90306a2757b62cd10e0cbd6ddb17a184d314bcfab2a7645d051b1",
       "bytes": 32156,
+      "executable": false
+    },
+    {
+      "path": "assets/webp/plum.webp",
+      "sha256": "68f0c14ee6bbb6ce33332c96ec088f640751c8854331ca7430111ccaad170e32",
+      "bytes": 15302,
       "executable": false
     },
     {
@@ -700,6 +730,12 @@
       "executable": false
     },
     {
+      "path": "assets/webp/strawberry.webp",
+      "sha256": "57af26a3817e3a441ead941246a10abfb5a26839e47b547302b65b0456e653e4",
+      "bytes": 14748,
+      "executable": false
+    },
+    {
       "path": "assets/webp/sushi.webp",
       "sha256": "e8cd40e195fc6811760f88a06f1eb7e085172ab268759801f278f3515e6de920",
       "bytes": 33332,
@@ -731,8 +767,8 @@
     },
     {
       "path": "catalog.json",
-      "sha256": "26735d73d23b80714f9a25e593372b46954453e0d333920c09311d7237899524",
-      "bytes": 81892,
+      "sha256": "7116edf0f2b8c4ac90d76f92478b6801cd5e6551d8ec77ddc1bbaba225225907",
+      "bytes": 86344,
       "executable": false
     },
     {
@@ -755,19 +791,19 @@
     },
     {
       "path": "previews/overview.png",
-      "sha256": "4d095931d9fc7e246dc3bdf5d33643b3e5afd14f7b089f681051cd0b08f5bff3",
-      "bytes": 1610750,
+      "sha256": "9a0fad23483e4d9fc15979ab72335d6839676003c2c7eede9a17b35ffe023ff1",
+      "bytes": 1650010,
       "executable": false
     },
     {
       "path": "previews/overview.svg",
-      "sha256": "62b3a69ebd221c55bbe56025bdaed336e2c8347433e8a961f47d472890ec8c4a",
-      "bytes": 10312,
+      "sha256": "0a6eea7388dfa23897106ecf15813ae16c822839f948cec1f5f34c13099b2823",
+      "bytes": 10771,
       "executable": false
     },
     {
       "path": "previews/receipt.json",
-      "sha256": "86a97380753dd985c674f42cf9c7bcda673f515d6842dd0a0fc075a3cfe6ac16",
+      "sha256": "7be7716f9a638f3ae6fcc271f9292c7e962cec93199bdee9dd6695fc8116c478",
       "bytes": 332,
       "executable": false
     },

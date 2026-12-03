@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-54 recursos WebP + PNG seleccionados, con catálogo de ID estables y hashes de
+57 recursos WebP + PNG seleccionados, con catálogo de ID estables y hashes de
 fuente y exportación.
 
 ## Uso
@@ -21,7 +21,7 @@ previsto, no ingredientes o nutrición comprobados.
 
 ## Herramientas locales opcionales
 
-Las herramientas Deno incluidas usan solo las 54 imágenes seleccionadas, no toda
+Las herramientas Deno incluidas usan solo las 57 imágenes seleccionadas, no toda
 la biblioteca privada. `deno task build` y `deno task verify` reconstruyen y
 comprueban la selección. `deno task preview` escribe `Local/gallery.html`;
 `deno task demo` sirve la página en loopback `127.0.0.1:18220`.

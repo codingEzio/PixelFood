@@ -1,1 +1,131 @@
-{"schemaVersion": 1, "assets": []}
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "food": {
+        "id": "pear",
+        "names": {
+          "en": "Pear",
+          "zh-TW": "梨",
+          "zh-CN": "梨"
+        },
+        "category": "fruit"
+      },
+      "receipt": {
+        "id": "pear",
+        "file": "assets/webp/pear.webp",
+        "sha256": "178a0aecf8afa11aa383cd33ec70b9ca82629e7ff16536e2b4941825dad036e3",
+        "bytes": 11802,
+        "width": 768,
+        "height": 768,
+        "originalSha256": "61b67eb047a4f1bff20780b5a7ccc2e0532042132b430d59dc1b0923a61adab3",
+        "originalWidth": 768,
+        "originalHeight": 768,
+        "creation": "Original pixel art drawn with editable geometric layers",
+        "license": "CC-BY-4.0",
+        "processing": "librsvg 32-pixel grid scaled to 768 px; cwebp -q 88 -alpha_q 100 -m 6 -metadata none",
+        "privateBaseline": false
+      },
+      "selected": {
+        "id": "pear",
+        "importLicense": "CC-BY-4.0",
+        "png": "assets/png/pear.png",
+        "pngSha256": "61b67eb047a4f1bff20780b5a7ccc2e0532042132b430d59dc1b0923a61adab3"
+      },
+      "review": {
+        "id": "pear",
+        "file": "assets/webp/pear.webp",
+        "sha256": "178a0aecf8afa11aa383cd33ec70b9ca82629e7ff16536e2b4941825dad036e3",
+        "selection": "selected",
+        "license": "CC-BY-4.0-to-extent-of-owned-rights",
+        "visualReview": "performed-2026-12-03",
+        "reason": "Original geometric pixel art authored for this project without third-party references. Editable source is scripts/generate-orchard.py.",
+        "metadataReview": "RIFF-only-VP8X-ALPH-VP8; no-EXIF-XMP-ICCP"
+      }
+    },
+    {
+      "food": {
+        "id": "plum",
+        "names": {
+          "en": "Plum",
+          "zh-TW": "李子",
+          "zh-CN": "李子"
+        },
+        "category": "fruit"
+      },
+      "receipt": {
+        "id": "plum",
+        "file": "assets/webp/plum.webp",
+        "sha256": "68f0c14ee6bbb6ce33332c96ec088f640751c8854331ca7430111ccaad170e32",
+        "bytes": 15302,
+        "width": 768,
+        "height": 768,
+        "originalSha256": "c71d1c50129f7a773673ec62b0be99cf3553af815ba26555d6819f024d11db25",
+        "originalWidth": 768,
+        "originalHeight": 768,
+        "creation": "Original pixel art drawn with editable geometric layers",
+        "license": "CC-BY-4.0",
+        "processing": "librsvg 32-pixel grid scaled to 768 px; cwebp -q 88 -alpha_q 100 -m 6 -metadata none",
+        "privateBaseline": false
+      },
+      "selected": {
+        "id": "plum",
+        "importLicense": "CC-BY-4.0",
+        "png": "assets/png/plum.png",
+        "pngSha256": "c71d1c50129f7a773673ec62b0be99cf3553af815ba26555d6819f024d11db25"
+      },
+      "review": {
+        "id": "plum",
+        "file": "assets/webp/plum.webp",
+        "sha256": "68f0c14ee6bbb6ce33332c96ec088f640751c8854331ca7430111ccaad170e32",
+        "selection": "selected",
+        "license": "CC-BY-4.0-to-extent-of-owned-rights",
+        "visualReview": "performed-2026-12-03",
+        "reason": "Original geometric pixel art authored for this project without third-party references. Editable source is scripts/generate-orchard.py.",
+        "metadataReview": "RIFF-only-VP8X-ALPH-VP8; no-EXIF-XMP-ICCP"
+      }
+    },
+    {
+      "food": {
+        "id": "strawberry",
+        "names": {
+          "en": "Strawberry",
+          "zh-TW": "草莓",
+          "zh-CN": "草莓"
+        },
+        "category": "fruit"
+      },
+      "receipt": {
+        "id": "strawberry",
+        "file": "assets/webp/strawberry.webp",
+        "sha256": "57af26a3817e3a441ead941246a10abfb5a26839e47b547302b65b0456e653e4",
+        "bytes": 14748,
+        "width": 768,
+        "height": 768,
+        "originalSha256": "a7bd9f3f409b249ee2c6c5f083ed3afe0038ceebcbd9c48589eaa00e5e691572",
+        "originalWidth": 768,
+        "originalHeight": 768,
+        "creation": "Original pixel art drawn with editable geometric layers",
+        "license": "CC-BY-4.0",
+        "processing": "librsvg 32-pixel grid scaled to 768 px; cwebp -q 88 -alpha_q 100 -m 6 -metadata none",
+        "privateBaseline": false
+      },
+      "selected": {
+        "id": "strawberry",
+        "importLicense": "CC-BY-4.0",
+        "png": "assets/png/strawberry.png",
+        "pngSha256": "a7bd9f3f409b249ee2c6c5f083ed3afe0038ceebcbd9c48589eaa00e5e691572"
+      },
+      "review": {
+        "id": "strawberry",
+        "file": "assets/webp/strawberry.webp",
+        "sha256": "57af26a3817e3a441ead941246a10abfb5a26839e47b547302b65b0456e653e4",
+        "selection": "selected",
+        "license": "CC-BY-4.0-to-extent-of-owned-rights",
+        "visualReview": "performed-2026-12-03",
+        "reason": "Original geometric pixel art authored for this project without third-party references. Editable source is scripts/generate-orchard.py.",
+        "metadataReview": "RIFF-only-VP8X-ALPH-VP8; no-EXIF-XMP-ICCP"
+      }
+    }
+  ]
+}

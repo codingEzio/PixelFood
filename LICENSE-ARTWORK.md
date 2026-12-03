@@ -7,7 +7,7 @@ licensed. [LICENSE-SCOPE.json](LICENSE-SCOPE.json) lists exact paths and hashes.
 This does not assert copyright in every AI-generated image, ownership of
 third-party elements, or rights in trademarks, logos or trade dress.
 
-This package contains **54 selected assets**, with its filtered scope, catalog,
+This package contains **57 selected assets**, with its filtered scope, catalog,
 provenance, six-language READMEs and SVG/PNG previews. The aggregate previews
 contain only those assets and carry the same limited grant. Private originals
 and excluded material are outside this package and this grant.
